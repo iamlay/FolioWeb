@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隐私政策 · Privacy Policy — Foliot</title>
+  <meta name="description" content="Foliot 隐私政策：零数据收集、无第三方追踪、端侧离线 OCR 与个人私有 iCloud 同步说明。" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">F</span>
+        <span>Foliot</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a>
+        <a class="active" href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
+        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a>
+        <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+        <button class="lang-toggle" type="button" onclick="toggleLang()">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Privacy Policy</div>
+      <h1>
+        <span class="zh-only">Foliot 隐私政策</span>
+        <span class="en-only">Foliot Privacy Policy</span>
+      </h1>
+      <p class="lead">
+        <span class="zh-only">Foliot 坚持「本地优先、零追踪」的隐私设计原则。我们不收集、不存储、也不出售您的任何个人数据、礼品卡兑换码或乘车记录。</span>
+        <span class="en-only">Foliot is built with a local-first, zero-tracking privacy philosophy. We do not collect, store on our servers, or sell any of your personal data, gift card codes, or travel records.</span>
+      </p>
+      <div class="meta-row">
+        <span class="pill mint"><span class="zh-only">不收集任何个人数据</span><span class="en-only">Data Not Collected</span></span>
+        <span class="pill"><span class="zh-only">生效日期：2026 年 12 月 19 日</span><span class="en-only">Effective Date: December 19, 2026</span></span>
+      </div>
+    </section>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">1. 数据存储与 iCloud 私有同步</span>
+        <span class="en-only">1. Data Storage &amp; Private iCloud Sync</span>
+      </h2>
+      <p class="zh-only">
+        您在 Foliot 中创建或导入的所有电子卡片（包括苹果礼品卡面额、兑换码、火车票信息与备注）均默认通过 Apple SwiftData 仅存储在您的设备本地。
+      </p>
+      <p class="zh-only">
+        若您主动在「同步与备份」中启用 <strong>iCloud 私有同步</strong>，数据将仅同步至您本人 Apple ID 下的 <strong>CloudKit 私有数据库（Private Database）</strong>，由 Apple 提供端到端账号级权限隔离。开发者无法查看、访问或恢复您的 iCloud 数据。
+      </p>
+      <p class="en-only">
+        All cards and tickets you create or import in Foliot — including Apple Gift Card balances, redeem codes, train ticket details, and notes — are stored locally on your device using Apple SwiftData by default.
+      </p>
+      <p class="en-only">
+        If you choose to enable <strong>Private iCloud Sync</strong> in Settings, your data syncs exclusively to your personal <strong>Apple CloudKit Private Database</strong>. The developer has zero access to your iCloud data.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">2. 设备本地处理与系统权限说明</span>
+        <span class="en-only">2. On-Device Processing &amp; Permissions</span>
+      </h2>
+      <ul class="zh-only">
+        <li><strong>离线图片识别（Apple Vision / VisionKit）</strong>：当您选择订单截图或通过系统分享扩展导入图片时，文字识别与解析 100% 在您的设备本地离线完成，图片绝不上传至任何服务器。</li>
+        <li><strong>面容 ID / 触控 ID（Face ID / Touch ID）</strong>：仅用于在您主动查看或复制脱敏的礼品卡兑换码时进行本机身份验证，生物特征信息由 iOS 系统安全隔区管理，Foliot 不会获取或存储。</li>
+        <li><strong>照片写入权限（仅添加）</strong>：仅在您于「铁路足迹」海报预览页主动点击「保存到相册」时请求写入权限，用于保存您生成的收藏海报，不会读取您的相册内容。</li>
+        <li><strong>App Group 本地容器</strong>：用于在主应用、Share Extension（快捷导入）与 WidgetKit（桌面小组件）之间在设备本地共享必要的数据快照。</li>
+      </ul>
+      <ul class="en-only">
+        <li><strong>On-Device OCR (Apple Vision / VisionKit)</strong>: When you select screenshots or import images via the Share Extension, text recognition runs 100% locally on your device. Images are never uploaded to any server.</li>
+        <li><strong>Face ID / Touch ID</strong>: Used strictly on-device when you choose to reveal or copy masked gift card redeem codes. Biometric data stays within iOS Secure Enclave and is never accessible to Foliot.</li>
+        <li><strong>Photo Library (Add-Only)</strong>: Requested only when you tap "Save to Photos" on a generated Railway Footprint Poster. Foliot never reads or scans your existing photo library.</li>
+        <li><strong>App Group Local Container</strong>: Used locally on your device to share import items and widget snapshots between Foliot, its Share Extension, and its Home Screen Widgets.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">3. 无第三方追踪与广告</span>
+        <span class="en-only">3. No Third-Party Analytics, Ads, or Tracking</span>
+      </h2>
+      <p class="zh-only">
+        Foliot 不集成任何第三方统计分析 SDK、广告 SDK 或跨应用追踪代码，也不会向第三方共享或出售任何信息。您无需注册账号即可使用全部核心功能。
+      </p>
+      <p class="en-only">
+        Foliot does not integrate any third-party analytics SDKs, advertising frameworks, or cross-app tracking technologies, and never shares or sells data to third parties. No account registration is required.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">4. 本地备份、删除与数据控制权</span>
+        <span class="en-only">4. Local Backups, Deletion &amp; Your Control</span>
+      </h2>
+      <p class="zh-only">
+        您对自己的数据拥有完全控制权：可随时使用「导出 JSON 备份文件」导出明文副本妥善保管，也可将卡片移入 30 天废纸篓或彻底永久删除。卸载应用或关闭并清除 iCloud 数据即可彻底移除本地及私有云端记录。
+      </p>
+      <p class="en-only">
+        You retain complete control over your data. You can export a JSON backup at any time, move cards to the 30-day Trash, or permanently delete them. Deleting the app and removing its iCloud data erases all records completely.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">5. App 内购买（StoreKit 2）</span>
+        <span class="en-only">5. In-App Purchases (StoreKit 2)</span>
+      </h2>
+      <p class="zh-only">
+        Foliot Pro 一次买断交易完全由 Apple App Store（StoreKit 2）处理，我们不会接触、收集或保存您的任何支付方式或账单信息。
+      </p>
+      <p class="en-only">
+        All Foliot Pro one-time purchases are processed directly by Apple via StoreKit 2. We never receive, process, or store your payment or billing details.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">6. 联系我们</span>
+        <span class="en-only">6. Contact Us</span>
+      </h2>
+      <p class="zh-only">
+        如您对本隐私政策有任何疑问或建议，请访问 <a href="/support">技术支持页面</a> 联系开发者。若本政策发生实质更新，我们将在此页面同步修订生效日期。
+      </p>
+      <p class="en-only">
+        If you have any questions about this Privacy Policy, please visit our <a href="/support">Support page</a> to reach the developer. Any material updates will be posted on this page with an updated effective date.
+      </p>
+    </article>
+
+    <footer class="footer">
+      <span>© 2026 Foliot. All rights reserved.</span>
+      <span>
+        <a href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a> ·
+        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a> ·
+        <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+      try { localStorage.setItem("foliot_lang", lang); } catch (e) {}
+    }
+    function toggleLang() {
+      var cur = document.documentElement.getAttribute("data-lang") || "zh";
+      setLang(cur === "zh" ? "en" : "zh");
+    }
+    (function initLang() {
+      var saved = null;
+      try { saved = localStorage.getItem("foliot_lang"); } catch (e) {}
+      if (saved === "en" || saved === "zh") {
+        setLang(saved);
+      } else if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) {
+        setLang("en");
+      }
+    })();
+  </script>
+</body>
+</html>

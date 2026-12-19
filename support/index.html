@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>技术支持 · Support — Foliot</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">F</span>
+        <span>Foliot</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a>
+        <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
+        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a>
+        <a class="active" href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+        <button class="lang-toggle" type="button" onclick="toggleLang()">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Support &amp; FAQ</div>
+      <h1>
+        <span class="zh-only">技术支持与常见问题</span>
+        <span class="en-only">Support &amp; Frequently Asked Questions</span>
+      </h1>
+      <p class="lead">
+        <span class="zh-only">遇到使用问题、打印比例校准或功能建议？以下是常见解答与开发者反馈方式。</span>
+        <span class="en-only">Need help with printing scale, iCloud sync, or have feature feedback? Check the quick answers below or get in touch.</span>
+      </p>
+    </section>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">如何打印出 1:1 真实大小（86 × 54 mm）的纪念火车票？</span>
+        <span class="en-only">How do I print tickets at true 1:1 physical scale (86 × 54 mm)?</span>
+      </h2>
+      <p class="zh-only">
+        在车票详情页点击「打印」，可选择直接通过 AirPrint 打印或导出 PDF。打印时请确保打印机缩放选项设置为 <strong>「实际大小 / 100% 缩放」</strong>（不要勾选“缩放以适合纸张”），即可获得与实体磁介质车票一致的 86 × 54 mm 比例。
+      </p>
+      <p class="en-only">
+        Tap "Print" on any train ticket detail view to use AirPrint or export a PDF. In your print settings, select <strong>Actual Size / 100% Scale</strong> (disable "Scale to Fit") to achieve exact 86 × 54 mm dimensions.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">如何快速导入 12306 订单截图或礼品卡图片？</span>
+        <span class="en-only">How do I quickly import ticket screenshots or gift card photos?</span>
+      </h2>
+      <p class="zh-only">
+        方法一：在 Foliot 点击右上角「+」→「从相册识别」，自动离线解析填充。<br />
+        方法二：在系统相册或任意 App 中点击「分享」按钮，在分享面板选择 <strong>Foliot</strong>，即可自动唤起应用并完成识别。
+      </p>
+      <p class="en-only">
+        Option 1: Tap "+" in Foliot and choose photo OCR to parse details offline.<br />
+        Option 2: From Photos or any app, tap the iOS Share button and pick <strong>Foliot</strong> to send screenshots or text directly into the card editor.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">换手机后如何恢复 Foliot Pro 买断权益？</span>
+        <span class="en-only">How do I restore Foliot Pro on a new device?</span>
+      </h2>
+      <p class="zh-only">
+        使用购买时的同一 Apple ID 登录 App Store，打开 Foliot → 右上角设置 →「升级 Foliot Pro」→ 点击底部<strong>「恢复购买」</strong>即可立即免费恢复。
+      </p>
+      <p class="en-only">
+        Sign in to the App Store with the Apple ID used for purchase, open Foliot → Settings → Foliot Pro, and tap <strong>Restore Purchases</strong>.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">联系开发者</span>
+        <span class="en-only">Contact the Developer</span>
+      </h2>
+      <p class="zh-only">
+        欢迎通过以下方式提交问题反馈或新票种建议：
+      </p>
+      <p class="en-only">
+        Have a question, bug report, or card-type suggestion? Reach out via:
+      </p>
+      <ul>
+        <li>
+          <span class="zh-only"><strong>技术支持邮箱</strong>：</span>
+          <span class="en-only"><strong>Support Email</strong>: </span>
+          <a href="mailto:1187074543@qq.com">1187074543@qq.com</a>
+        </li>
+      </ul>
+    </article>
+
+    <footer class="footer">
+      <span>© 2026 Foliot. All rights reserved.</span>
+      <span>
+        <a href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a> ·
+        <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a> ·
+        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+      try { localStorage.setItem("foliot_lang", lang); } catch (e) {}
+    }
+    function toggleLang() {
+      var cur = document.documentElement.getAttribute("data-lang") || "zh";
+      setLang(cur === "zh" ? "en" : "zh");
+    }
+    (function initLang() {
+      var saved = null;
+      try { saved = localStorage.getItem("foliot_lang"); } catch (e) {}
+      if (saved === "en" || saved === "zh") {
+        setLang(saved);
+      } else if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) {
+        setLang("en");
+      }
+    })();
+  </script>
+</body>
+</html>

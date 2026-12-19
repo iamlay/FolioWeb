@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foliot · 电子票卡与数字藏品夹</title>
+  <meta name="description" content="Foliot 是一款为 iOS 打造的本地优先电子票卡与数字藏品夹，支持苹果礼品卡管理、复古火车票纪念与 1:1 打印。" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">F</span>
+        <span>Foliot</span>
+      </a>
+      <nav class="nav-links">
+        <a class="active" href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a>
+        <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
+        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a>
+        <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+        <button class="lang-toggle" type="button" onclick="toggleLang()">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">iOS 18+ · Local-First Archive</div>
+      <h1>
+        <span class="zh-only">电子票卡与数字藏品夹</span>
+        <span class="en-only">Digital Cards &amp; Ticket Archive</span>
+      </h1>
+      <p class="lead">
+        <span class="zh-only">像翻阅实体卡册一样收藏每一张苹果礼品卡与电子火车票。端侧离线 OCR、面容 ID 保护、1:1 复古蓝票打印与年度足迹海报，纯粹本地优先。</span>
+        <span class="en-only">Collect Apple Gift Cards and train ticket keepsakes in a tactile, privacy-first archive — featuring on-device OCR, Face ID protection, true-scale ticket printing, and collectible travel posters.</span>
+      </p>
+      <div class="meta-row">
+        <span class="pill mint"><span class="zh-only">零追踪 · 无需注册</span><span class="en-only">Zero Tracking · No Account</span></span>
+        <span class="pill"><span class="zh-only">端侧 Apple Vision OCR</span><span class="en-only">On-Device Apple Vision OCR</span></span>
+        <span class="pill"><span class="zh-only">一次买断 · 无订阅</span><span class="en-only">One-Time Pro · No Subscription</span></span>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <a class="link-card" href="/privacy">
+        <h3><span class="zh-only">隐私政策</span><span class="en-only">Privacy Policy</span></h3>
+        <p>
+          <span class="zh-only">了解 Foliot 如何在设备本地和您的个人私有 iCloud 容器中保护所有卡片与兑换码数据。</span>
+          <span class="en-only">Learn how Foliot keeps your cards, redeem codes, and tickets private on-device and in your personal iCloud container.</span>
+        </p>
+      </a>
+
+      <a class="link-card" href="/terms">
+        <h3><span class="zh-only">使用条款与免责声明</span><span class="en-only">Terms &amp; Disclaimer</span></h3>
+        <p>
+          <span class="zh-only">查看电子纪念票据的使用边界、StoreKit 2 一次买断权益与恢复购买说明。</span>
+          <span class="en-only">Read our keepsake ticket disclaimer, Foliot Pro lifetime purchase terms, and restore details.</span>
+        </p>
+      </a>
+
+      <a class="link-card" href="/support">
+        <h3><span class="zh-only">技术支持与常见问题</span><span class="en-only">Support &amp; FAQ</span></h3>
+        <p>
+          <span class="zh-only">获取 iCloud 同步、1:1 打印比例设置、小组件刷新与问题反馈帮助。</span>
+          <span class="en-only">Get help with iCloud sync, 1:1 print scaling, Home Screen widgets, and contacting the developer.</span>
+        </p>
+      </a>
+    </div>
+
+    <footer class="footer">
+      <span>© 2026 Foliot. All rights reserved.</span>
+      <span>
+        <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a> ·
+        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a> ·
+        <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+      try { localStorage.setItem("foliot_lang", lang); } catch (e) {}
+    }
+    function toggleLang() {
+      var cur = document.documentElement.getAttribute("data-lang") || "zh";
+      setLang(cur === "zh" ? "en" : "zh");
+    }
+    (function initLang() {
+      var saved = null;
+      try { saved = localStorage.getItem("foliot_lang"); } catch (e) {}
+      if (saved === "en" || saved === "zh") {
+        setLang(saved);
+      } else if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) {
+        setLang("en");
+      }
+    })();
+  </script>
+</body>
+</html>

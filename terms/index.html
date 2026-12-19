@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用条款与免责声明 · Terms — Foliot</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">F</span>
+        <span>Foliot</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a>
+        <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
+        <a class="active" href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a>
+        <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+        <button class="lang-toggle" type="button" onclick="toggleLang()">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Terms &amp; Disclaimer</div>
+      <h1>
+        <span class="zh-only">使用条款与免责声明</span>
+        <span class="en-only">Terms of Use &amp; Disclaimer</span>
+      </h1>
+      <p class="lead">
+        <span class="zh-only">感谢使用 Foliot。请在使用前了解纪念票据的性质、数据备份建议以及 Foliot Pro 一次买断权益说明。</span>
+        <span class="en-only">Thank you for using Foliot. Please review the keepsake ticket disclaimer, backup guidance, and Foliot Pro lifetime purchase terms below.</span>
+      </p>
+    </section>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">1. 纪念票据免责声明</span>
+        <span class="en-only">1. Keepsake Ticket Disclaimer</span>
+      </h2>
+      <div class="notice">
+        <span class="zh-only">Foliot 中生成的电子火车票卡面、到达纪念邮戳、足迹收藏海报以及打印版 PDF <strong>仅作个人旅行纪念与收藏使用</strong>，不具备官方乘车、检票、进出站或财务报销凭证效力。</span>
+        <span class="en-only">All train ticket cards, arrival postmarks, travel posters, and printed PDFs generated in Foliot are strictly for <strong>personal keepsake and memorabilia purposes</strong>. They are not valid travel tickets, boarding passes, or official expense receipts.</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">2. Foliot Pro 一次买断权益</span>
+        <span class="en-only">2. Foliot Pro Lifetime Purchase</span>
+      </h2>
+      <ul class="zh-only">
+        <li>Foliot 核心功能（无限卡片收藏、端侧 OCR、单张 1:1 实体比例打印、本地 JSON 备份与恢复）永久免费。</li>
+        <li><strong>Foliot Pro</strong> 为非消耗型一次买断 App 内购买（无自动续费），解锁 A4 省纸多张拼版打印、iCloud 私有同步与高级收藏海报主题。</li>
+        <li>支持在同一 Apple ID 下的多台设备及家人共享中免费点击「恢复购买」重新激活。</li>
+      </ul>
+      <ul class="en-only">
+        <li>Core Foliot features (unlimited card collection, on-device OCR, single 1:1 true-scale printing, and local JSON backup/restore) are permanently free.</li>
+        <li><strong>Foliot Pro</strong> is a one-time Non-Consumable purchase (no recurring subscription) unlocking A4 8-up imposition printing, Private iCloud Sync, and premium poster themes.</li>
+        <li>Eligible for free restoration on your devices and Family Sharing via "Restore Purchases" under the same Apple ID.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>
+        <span class="zh-only">3. 敏感信息与备份责任</span>
+        <span class="en-only">3. Sensitive Information &amp; Backups</span>
+      </h2>
+      <p class="zh-only">
+        由于 Foliot 不会将您的数据上传至开发者服务器，请妥善保管您导出的 JSON 备份文件（其中包含礼品卡兑换码等明文信息），并在更换设备前确认已开启 iCloud 私有同步或已完成本地备份。
+      </p>
+      <p class="en-only">
+        Because Foliot never stores your data on developer servers, please keep exported JSON backups secure (as they contain plaintext redeem codes) and ensure Private iCloud Sync or a local backup is completed before switching devices.
+      </p>
+    </article>
+
+    <footer class="footer">
+      <span>© 2026 Foliot. All rights reserved.</span>
+      <span>
+        <a href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a> ·
+        <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a> ·
+        <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+      try { localStorage.setItem("foliot_lang", lang); } catch (e) {}
+    }
+    function toggleLang() {
+      var cur = document.documentElement.getAttribute("data-lang") || "zh";
+      setLang(cur === "zh" ? "en" : "zh");
+    }
+    (function initLang() {
+      var saved = null;
+      try { saved = localStorage.getItem("foliot_lang"); } catch (e) {}
+      if (saved === "en" || saved === "zh") {
+        setLang(saved);
+      } else if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) {
+        setLang("en");
+      }
+    })();
+  </script>
+</body>
+</html>
