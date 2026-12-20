@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Foliot · 电子票卡与数字藏品夹</title>
-  <meta name="description" content="Foliot 是一款为 iOS 打造的本地优先电子票卡与数字藏品夹，支持苹果礼品卡管理、复古火车票纪念与 1:1 打印。" />
+  <meta name="description" content="Foliot 是一款为 iOS 打造的本地优先电子票卡与数字藏品夹，支持实体卡册交互、Apple Vision 离线 OCR、面容 ID 保护、1:1 复古蓝票打印与年度铁路邮戳海报。" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/showcase.css" />
 </head>
-<body>
-  <div class="container">
+<body class="showcase-body">
+  <div class="showcase-wrap">
+    <!-- Floating Glass Navigation -->
     <header class="topbar">
       <a class="brand" href="/">
         <span class="brand-mark">F</span>
@@ -16,85 +18,482 @@
       </a>
       <nav class="nav-links">
         <a class="active" href="/"><span class="zh-only">概览</span><span class="en-only">Overview</span></a>
+        <a href="#features"><span class="zh-only">真机实录</span><span class="en-only">Live Demo</span></a>
+        <a href="#playground"><span class="zh-only">3D 实验室</span><span class="en-only">3D Lab</span></a>
+        <a href="#cinema"><span class="zh-only">宣传片</span><span class="en-only">Film</span></a>
         <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
-        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a>
         <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
         <button class="lang-toggle" type="button" onclick="toggleLang()">EN / 中文</button>
       </nav>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">iOS 18+ · Local-First Archive</div>
-      <h1>
-        <span class="zh-only">电子票卡与数字藏品夹</span>
-        <span class="en-only">Digital Cards &amp; Ticket Archive</span>
-      </h1>
-      <p class="lead">
-        <span class="zh-only">像翻阅实体卡册一样收藏每一张苹果礼品卡与电子火车票。端侧离线 OCR、面容 ID 保护、1:1 复古蓝票打印与年度足迹海报，纯粹本地优先。</span>
-        <span class="en-only">Collect Apple Gift Cards and train ticket keepsakes in a tactile, privacy-first archive — featuring on-device OCR, Face ID protection, true-scale ticket printing, and collectible travel posters.</span>
-      </p>
-      <div class="meta-row">
-        <span class="pill mint"><span class="zh-only">零追踪 · 无需注册</span><span class="en-only">Zero Tracking · No Account</span></span>
-        <span class="pill"><span class="zh-only">端侧 Apple Vision OCR</span><span class="en-only">On-Device Apple Vision OCR</span></span>
-        <span class="pill"><span class="zh-only">一次买断 · 无订阅</span><span class="en-only">One-Time Pro · No Subscription</span></span>
+    <!-- HERO STAGE -->
+    <section class="hero-stage">
+      <div>
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          <span>LIVE ON iPHONE 15 · iOS 18+ · LOCAL-FIRST</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="zh-only">把数字票卡，<br />装进口袋里的立体藏品馆。</span>
+          <span class="en-only">Turn Digital Cards into<br />a Tactile Pocket Archive.</span>
+        </h1>
+        <p class="hero-lead">
+          <span class="zh-only">像翻阅实体卡册一样收藏每一张 Apple 礼品卡与电子火车票。端侧 Apple Vision 离线识别、面容 ID 隐私保护、86×54mm 复古蓝票 1:1 打印与铁路纪念邮戳墙——全部纯本地运行，零追踪。</span>
+          <span class="en-only">Collect Apple Gift Cards and railway ticket keepsakes in a tactile, privacy-first archive — featuring offline Apple Vision OCR, Face ID protection, true 1:1 ticket printing, and a collectible postmark wall.</span>
+        </p>
+
+        <div class="hero-actions">
+          <button id="watchFilmBtn" class="btn-primary" type="button">
+            <span>▶</span>
+            <span class="zh-only">观看 51s 科技宣传片</span>
+            <span class="en-only">Watch 51s Launch Film</span>
+          </button>
+          <a class="btn-ghost" href="#playground">
+            <span>✦</span>
+            <span class="zh-only">亲手把玩 3D 卡片</span>
+            <span class="en-only">Try 3D Card Lab</span>
+          </a>
+        </div>
+
+        <div class="spec-telemetry">
+          <div class="spec-cell">
+            <div class="spec-val">0 KB</div>
+            <div class="spec-lbl"><span class="zh-only">服务器数据上传</span><span class="en-only">Cloud Telemetry</span></div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val">Vision</div>
+            <div class="spec-lbl"><span class="zh-only">端侧离线 OCR</span><span class="en-only">On-Device OCR</span></div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val">86×54mm</div>
+            <div class="spec-lbl"><span class="zh-only">1:1 复古蓝票打印</span><span class="en-only">True-Scale Print</span></div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val">1× Pro</div>
+            <div class="spec-lbl"><span class="zh-only">一次买断 · 无订阅</span><span class="en-only">One-Time Unlock</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Mouse-Tilt Real-Device Hero iPhone -->
+      <div class="hero-device-col" id="heroPhoneWrap">
+        <div class="titanium-phone-stage" id="heroPhoneStage">
+          <div class="phone-ambient-glow" style="--stage-glow: rgba(112, 192, 255, 0.46);"></div>
+          <div class="titanium-shell">
+            <div class="phone-bezel">
+              <div class="phone-dynamic-island"></div>
+              <video
+                class="phone-video"
+                src="/assets/videos/demo-deck-search.mp4"
+                autoplay
+                loop
+                muted
+                playsinline
+              ></video>
+              <div class="phone-glass-glare"></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-device-caption">
+          <span>●</span>
+          <span class="zh-only">iPhone 15 真机实录 · 移动鼠标体验 3D 钛金属机身视角</span>
+          <span class="en-only">Real iPhone 15 Capture · Move cursor to tilt 3D Titanium frame</span>
+        </div>
       </div>
     </section>
 
-    <div class="grid-2">
-      <a class="link-card" href="/privacy">
-        <h3><span class="zh-only">隐私政策</span><span class="en-only">Privacy Policy</span></h3>
+    <!-- 6-CHAPTER INTERACTIVE REAL-DEVICE EXPLORER -->
+    <section id="features" class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">REAL-USAGE WALKTHROUGH · 6 CHAPTERS</div>
+        <h2>
+          <span class="zh-only">六大硬核体验，全部来自真机实操。</span>
+          <span class="en-only">Six Signature Flows, Captured Live on Device.</span>
+        </h2>
         <p>
-          <span class="zh-only">了解 Foliot 如何在设备本地和您的个人私有 iCloud 容器中保护所有卡片与兑换码数据。</span>
-          <span class="en-only">Learn how Foliot keeps your cards, redeem codes, and tickets private on-device and in your personal iCloud container.</span>
+          <span class="zh-only">点击右侧任意功能章节，左侧钛金属 iPhone 将即时切换对应的真实使用录屏与科技遥测提示。</span>
+          <span class="en-only">Click any chapter to switch the live iPhone 15 recording and telemetry spotlight in real time.</span>
         </p>
-      </a>
+      </div>
 
-      <a class="link-card" href="/terms">
-        <h3><span class="zh-only">使用条款与免责声明</span><span class="en-only">Terms &amp; Disclaimer</span></h3>
+      <div class="explorer-grid">
+        <div class="explorer-sticky" id="explorerPhoneWrap">
+          <div class="titanium-phone-stage" id="explorerPhoneStage">
+            <div class="phone-ambient-glow" id="explorerGlow" style="--stage-glow: rgba(104, 186, 255, 0.44);"></div>
+            <div class="titanium-shell">
+              <div class="phone-bezel">
+                <div class="phone-dynamic-island"></div>
+                <video
+                  id="explorerVideo"
+                  class="phone-video"
+                  src="/assets/videos/demo-deck-search.mp4"
+                  data-current="/assets/videos/demo-deck-search.mp4"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                ></video>
+                <div class="phone-ocr-overlay" id="explorerOcrOverlay">
+                  <div class="phone-ocr-box">
+                    <div class="phone-ocr-laser"></div>
+                  </div>
+                </div>
+                <div class="phone-glass-glare"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="explorer-hud">
+            <div class="explorer-hud-top">
+              <span id="explorerHudCode">01 / TACTILE DECK &amp; SEARCH</span>
+              <span>iPhone 15</span>
+            </div>
+            <div class="explorer-hud-quote" id="explorerHudQuote">“告别在 2000 张相册截图里大海捞针”</div>
+          </div>
+        </div>
+
+        <div class="chapter-list">
+          <button class="chapter-card active" type="button" aria-pressed="true">
+            <div class="chapter-meta">
+              <span class="chapter-idx">01 / TACTILE DECK &amp; LIVE SEARCH</span>
+              <span class="chapter-tag"><span class="zh-only">实体票夹</span><span class="en-only">Folder Deck</span></span>
+            </div>
+            <h3><span class="zh-only">实体卡册手感，毫秒级搜一切</span><span class="en-only">Tactile Folder Pockets &amp; Instant Live Search</span></h3>
+            <p>
+              <span class="zh-only">首页集成待使用行程轮播与双列物理票夹，轻点放大镜输入品牌、车次、车站或备注，实时折叠检索结果。</span>
+              <span class="en-only">Browse upcoming rides in the highlight carousel, dive into tactile pockets, and filter cards instantly by brand, train number, or station.</span>
+            </p>
+          </button>
+
+          <button class="chapter-card" type="button" aria-pressed="false">
+            <div class="chapter-meta">
+              <span class="chapter-idx">02 / 3D FLIP &amp; ZERO-CLOUD VAULT</span>
+              <span class="chapter-tag"><span class="zh-only">面容 ID 锁</span><span class="en-only">Face ID Vault</span></span>
+            </div>
+            <h3><span class="zh-only">一翻见真章，兑换码上锁才安心</span><span class="en-only">3D Card Flip &amp; Biometric Redeem Shield</span></h3>
+            <p>
+              <span class="zh-only">真实陀螺仪光效搭配丝滑 3D 翻转背面；敏感礼品卡兑换码默认打码保护，只有通过面容 ID 验证后才能明文复制。</span>
+              <span class="en-only">Flip any card in 3D to reveal back credentials. Sensitive redeem codes stay masked until unlocked via Face ID — never leaving your iPhone.</span>
+            </p>
+          </button>
+
+          <button class="chapter-card" type="button" aria-pressed="false">
+            <div class="chapter-meta">
+              <span class="chapter-idx">03 / 1:1 TRUE-SCALE PRINT STUDIO</span>
+              <span class="chapter-tag">86 × 54 mm</span>
+            </div>
+            <h3><span class="zh-only">把电子高铁票，变回 86×54mm 复古蓝票</span><span class="en-only">1:1 True-Scale Retro Blue Ticket Print Studio</span></h3>
+            <p>
+              <span class="zh-only">致敬经典磁介质蓝票美学，内置裁切线与角标，支持单张 1:1 或 A4 拼版矢量 PDF 导出与 AirPrint 无线直打。</span>
+              <span class="en-only">Recreate tactile magnetic blue train tickets at exact 86×54mm scale with crop guides, A4 imposition, vector PDF export, and AirPrint.</span>
+            </p>
+          </button>
+
+          <button class="chapter-card" type="button" aria-pressed="false">
+            <div class="chapter-meta">
+              <span class="chapter-idx">04 / RAILWAY FOOTPRINT &amp; POSTMARKS</span>
+              <span class="chapter-tag"><span class="zh-only">足迹邮戳墙</span><span class="en-only">Postmark Wall</span></span>
+            </div>
+            <h3><span class="zh-only">每一趟出发，自动长成一枚纪念邮戳</span><span class="en-only">Railway Footprint, Postmarks &amp; Gallery Poster</span></h3>
+            <p>
+              <span class="zh-only">自动生成年度纪念邮戳墙、按月行程时间轴与城市足迹排行，一键输出「暗夜美术馆」风收藏级年度海报。</span>
+              <span class="en-only">Automatically compiles your arrival postmark wall, trip timeline, and city rankings — then renders a collectible Dark Gallery poster in one tap.</span>
+            </p>
+          </button>
+
+          <button class="chapter-card" type="button" aria-pressed="false">
+            <div class="chapter-meta">
+              <span class="chapter-idx">05 / APPLE VISION ON-DEVICE OCR</span>
+              <span class="chapter-tag"><span class="zh-only">离线识别</span><span class="en-only">Offline Vision</span></span>
+            </div>
+            <h3><span class="zh-only">截图即入册，端侧离线秒解析</span><span class="en-only">Apple Vision On-Device OCR &amp; Live Card Studio</span></h3>
+            <p>
+              <span class="zh-only">调用 Apple Vision 离线识别引擎，直接解析 12306 截图、礼品卡邮件或剪贴板文本，配 10 款高定金属与纸感卡面材质。</span>
+              <span class="en-only">Uses local Apple Vision OCR to parse screenshots and clipboard text completely offline, complete with 10 crafted card materials.</span>
+            </p>
+          </button>
+
+          <button class="chapter-card" type="button" aria-pressed="false">
+            <div class="chapter-meta">
+              <span class="chapter-idx">06 / ADAPTIVE DUAL AESTHETIC</span>
+              <span class="chapter-tag"><span class="zh-only">昼夜双模式</span><span class="en-only">Ivory &amp; Obsidian</span></span>
+            </div>
+            <h3><span class="zh-only">纸白手账 · 黑曜暗夜，随心一秒切换</span><span class="en-only">Warm Ivory by Day, Obsidian Titanium by Night</span></h3>
+            <p>
+              <span class="zh-only">支持纸白手账与黑曜暗夜瞬间切换、应用内中英双语、个人私有 iCloud 加密同步以及主屏幕桌面小组件。</span>
+              <span class="en-only">Instant Light/Dark aesthetic switching, in-app bilingual toggle, personal private iCloud sync, and Home Screen widgets.</span>
+            </p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D TACTILE CARD PLAYGROUND -->
+    <section id="playground" class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">INTERACTIVE 3D PLAYGROUND</div>
+        <h2>
+          <span class="zh-only">别光看，现在就亲手把玩两张真卡。</span>
+          <span class="en-only">Don't Just Watch — Tilt, Flip &amp; Stamp Live Cards.</span>
+        </h2>
         <p>
-          <span class="zh-only">查看电子纪念票据的使用边界、StoreKit 2 一次买断权益与恢复购买说明。</span>
-          <span class="en-only">Read our keepsake ticket disclaimer, Foliot Pro lifetime purchase terms, and restore details.</span>
+          <span class="zh-only">在网页里直接还原 Foliot 的 3D 金属高光、背面面容 ID 解锁与复古蓝票纪念盖戳手感。</span>
+          <span class="en-only">Experience Foliot's metallic sheen, 3D flip-to-unlock vault, and tactile postmark stamp right inside your browser.</span>
         </p>
-      </a>
+      </div>
 
-      <a class="link-card" href="/support">
-        <h3><span class="zh-only">技术支持与常见问题</span><span class="en-only">Support &amp; FAQ</span></h3>
+      <div class="playground-grid">
+        <!-- Interactive Gift Card -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3><span class="zh-only">Apple 礼品卡 · 3D 金属光泽 &amp; 隐私盾</span><span class="en-only">Apple Gift Card · 3D Sheen &amp; Vault</span></h3>
+            <span class="lab-hint"><span class="zh-only">悬停倾斜 · 轻点翻转</span><span class="en-only">Hover to tilt · Click to flip</span></span>
+          </div>
+
+          <div class="card-stage-3d" id="giftCardStage">
+            <div class="card-tilt-wrap" id="giftCardTilt">
+              <div class="card-flipper">
+                <div class="card-face gift-front" id="giftCardFront" data-theme="aurora">
+                  <div class="card-specular"></div>
+                  <div class="gift-top">
+                    <div class="gift-brand"><span></span><span>Apple</span></div>
+                    <span class="gift-region"><span class="zh-only">中国大陆</span><span class="en-only">CN Region</span></span>
+                  </div>
+                  <div class="gift-amount">¥500</div>
+                  <div class="gift-bottom">
+                    <div>
+                      <div style="font-size: 11px; opacity: 0.7;">Gift Card</div>
+                      <div class="gift-code-preview">**** **** **** DEMO</div>
+                    </div>
+                    <span class="status-chip"><span class="zh-only">● 待使用</span><span class="en-only">● Active</span></span>
+                  </div>
+                </div>
+
+                <div class="card-face card-face-back">
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; opacity:0.88;">
+                    <strong>🔒 <span class="zh-only">卡片凭证与兑换码</span><span class="en-only">Credentials &amp; Code</span></strong>
+                    <span style="opacity:0.55; font-size:11px;">Apple Store</span>
+                  </div>
+                  <div class="vault-code-box">
+                    <span id="vaultCodeText">**** **** **** DEMO</span>
+                    <button id="faceIdBtn" class="faceid-btn" type="button">
+                      <span class="zh-only">Face ID 解锁</span>
+                      <span class="en-only">Unlock Face ID</span>
+                    </button>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; font-size:11px; opacity:0.58;">
+                    <span><span class="zh-only">数据仅保存在本地设备</span><span class="en-only">Stored locally on-device only</span></span>
+                    <span>CNY ¥500</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="swatch-row" aria-label="Card Themes">
+              <button class="swatch-btn active" type="button" data-theme="aurora" title="极光雾蓝" style="background:linear-gradient(135deg,#2e6bad,#47338f)"></button>
+              <button class="swatch-btn" type="button" data-theme="rose" title="玫瑰暗金" style="background:linear-gradient(135deg,#c75775,#6b3370)"></button>
+              <button class="swatch-btn" type="button" data-theme="titanium" title="午夜钛灰" style="background:linear-gradient(135deg,#474d59,#14171f)"></button>
+              <button class="swatch-btn" type="button" data-theme="bordeaux" title="波尔多丝绒" style="background:linear-gradient(135deg,#6b0e1d,#2b0208)"></button>
+              <button class="swatch-btn" type="button" data-theme="capri" title="卡布里深蓝" style="background:linear-gradient(135deg,#0d67ac,#072947)"></button>
+            </div>
+            <button id="giftFlipBtn" class="mini-action-btn" type="button">
+              <span class="zh-only">↻ 翻转查看背面</span>
+              <span class="en-only">↻ Flip Card</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Retro Blue Train Ticket -->
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3><span class="zh-only">复古蓝票 · 纪念邮戳 &amp; 1:1 比例复刻</span><span class="en-only">Retro Blue Ticket · Postmark &amp; 1:1 Print</span></h3>
+            <span class="lab-hint"><span class="zh-only">悬停倾斜 · 点击盖戳或翻转</span><span class="en-only">Tilt · Stamp · Flip</span></span>
+          </div>
+
+          <div class="card-stage-3d" id="ticketCardStage">
+            <div class="card-tilt-wrap" id="ticketCardTilt">
+              <div class="card-flipper">
+                <div class="card-face ticket-front">
+                  <div class="card-specular"></div>
+                  <div class="ticket-row-1">
+                    <span class="ticket-serial">E829401</span>
+                    <span>上海虹桥 售</span>
+                  </div>
+                  <div class="ticket-stations">
+                    <div>
+                      <div class="station-name">上海虹桥</div>
+                      <div class="station-py">ShangHaiHongQiao</div>
+                    </div>
+                    <div class="train-no">
+                      <div>G12次</div>
+                      <div class="train-arrow"></div>
+                    </div>
+                    <div style="text-align:right;">
+                      <div class="station-name">北京南</div>
+                      <div class="station-py">BeiJingNan</div>
+                    </div>
+                  </div>
+                  <div class="ticket-details">
+                    <span>2026年12月22日 14:31开 · ¥1060.00元</span>
+                    <span>05车08F号 · 一等座</span>
+                  </div>
+                  <div class="ticket-microband">FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA • FOLIOT • MEMORABILIA</div>
+                  <div style="display:flex; justify-content:space-between; font-size:10.5px; opacity:0.75;">
+                    <span>E829401293 · 林** 纪念收藏</span>
+                    <span>86 × 54 mm</span>
+                  </div>
+
+                  <div class="ticket-stamp stamped" id="ticketStamp">
+                    <span style="font-size:8.5px;">到达纪念</span>
+                    <span style="font-size:13px;">北京南</span>
+                    <span style="font-size:8px; font-family:monospace;">2026.12.22</span>
+                  </div>
+                </div>
+
+                <div class="card-face card-face-back">
+                  <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                    <strong>🖨️ <span class="zh-only">行程详情与 1:1 打印室</span><span class="en-only">Trip Details &amp; 1:1 Print</span></strong>
+                    <span style="opacity:0.58; font-family:monospace;">E829401293</span>
+                  </div>
+                  <div class="vault-code-box" style="font-family:inherit; font-size:12px;">
+                    <span>G12次 · 05车 08F号</span>
+                    <span>一等座 · 检票口 12A</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; opacity:0.78;">
+                    <span><span class="zh-only">矢量 PDF · 裁切角标 · AirPrint</span><span class="en-only">Vector PDF · Crop Marks · AirPrint</span></span>
+                    <span style="padding:4px 10px; border-radius:999px; background:#fff; color:#0b101a; font-weight:700;">86×54 mm</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <button id="stampBtn" class="mini-action-btn" type="button">
+              <span class="zh-only">🔴 加盖 / 揭下北京南邮戳</span>
+              <span class="en-only">🔴 Toggle Postmark Stamp</span>
+            </button>
+            <button id="ticketFlipBtn" class="mini-action-btn" type="button">
+              <span class="zh-only">↻ 翻转背面</span>
+              <span class="en-only">↻ Flip Ticket</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16:9 FULL APPLE KEYNOTE LAUNCH FILM THEATER -->
+    <section id="cinema" class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">16:9 LAUNCH SHOWCASE FILM · 51 SECONDS</div>
+        <h2>
+          <span class="zh-only">完整版 16:9 科技感宣传片。</span>
+          <span class="en-only">Watch the Full 16:9 Launch Showcase Film.</span>
+        </h2>
         <p>
-          <span class="zh-only">获取 iCloud 同步、1:1 打印比例设置、小组件刷新与问题反馈帮助。</span>
-          <span class="en-only">Get help with iCloud sync, 1:1 print scaling, Home Screen widgets, and contacting the developer.</span>
+          <span class="zh-only">基于 iPhone 15 真实 60fps 录屏剪辑制作，搭配 Metal 3D 钛金属机框、实时屏幕溢光与定制电子交互音效。</span>
+          <span class="en-only">Cut from native 60fps iPhone 15 footage with 3D Titanium framing, live screen-bleed lighting, and custom tactile audio.</span>
         </p>
-      </a>
-    </div>
+      </div>
 
-    <footer class="footer">
-      <span>© 2026 Foliot. All rights reserved.</span>
-      <span>
-        <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a> ·
-        <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a> ·
-        <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
-      </span>
-    </footer>
+      <div class="cinema-frame">
+        <video
+          id="cinemaVideo"
+          class="cinema-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="/assets/videos/showcase-poster.jpg"
+          src="/assets/videos/foliot-showcase-16x9.mp4"
+        ></video>
+      </div>
+
+      <div class="cinema-chapters">
+        <button class="cinema-jump" type="button" data-time="3.5"><span>00:03</span><span class="zh-only">实体卡册 &amp; 搜索</span><span class="en-only">Deck &amp; Search</span></button>
+        <button class="cinema-jump" type="button" data-time="12.5"><span>00:12</span><span class="zh-only">3D 翻转 &amp; Face ID</span><span class="en-only">3D Flip &amp; Face ID</span></button>
+        <button class="cinema-jump" type="button" data-time="20.5"><span>00:20</span><span class="zh-only">1:1 复古蓝票打印</span><span class="en-only">1:1 Print Studio</span></button>
+        <button class="cinema-jump" type="button" data-time="29.0"><span>00:29</span><span class="zh-only">铁路足迹 &amp; 海报</span><span class="en-only">Footprint &amp; Poster</span></button>
+        <button class="cinema-jump" type="button" data-time="38.0"><span>00:38</span><span class="zh-only">端侧 Vision OCR</span><span class="en-only">Vision OCR</span></button>
+        <button class="cinema-jump" type="button" data-time="42.5"><span>00:42</span><span class="zh-only">黑曜暗夜一秒切换</span><span class="en-only">Obsidian Dark Mode</span></button>
+      </div>
+    </section>
+
+    <!-- PRIVACY & ARCHITECTURE BENTO -->
+    <section class="section-block">
+      <div class="section-head">
+        <div class="eyebrow">ARCHITECTURE · LOCAL-FIRST BY DESIGN</div>
+        <h2>
+          <span class="zh-only">把隐私权，写进每一行架构里。</span>
+          <span class="en-only">Privacy Engineered Into Every Layer.</span>
+        </h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon">🛡️</div>
+          <h3><span class="zh-only">零账号 · 零追踪</span><span class="en-only">Zero Account &amp; Tracking</span></h3>
+          <p><span class="zh-only">没有第三方分析 SDK，没有自建服务器，你的票卡和兑换码只属于你自己。</span><span class="en-only">No analytics SDKs, no sign-ups, no developer servers ever touch your archive.</span></p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">👁️</div>
+          <h3><span class="zh-only">Apple Vision 离线识别</span><span class="en-only">On-Device Apple Vision</span></h3>
+          <p><span class="zh-only">分块高精度端侧 OCR 与剪贴板解析，即便断网飞行模式也能秒速识别。</span><span class="en-only">High-precision tiled local OCR works effortlessly even in Airplane Mode.</span></p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">☁️</div>
+          <h3><span class="zh-only">个人私有 iCloud 同步</span><span class="en-only">Private iCloud Container</span></h3>
+          <p><span class="zh-only">通过你自己的 Apple CloudKit 私有数据库同步与自动去重，换机无忧。</span><span class="en-only">Syncs cleanly across your Apple devices via your private CloudKit database.</span></p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">💎</div>
+          <h3><span class="zh-only">一次买断 · 永久 Pro</span><span class="en-only">One-Time Pro Unlock</span></h3>
+          <p><span class="zh-only">拒绝连续包月订阅焦虑，支持 StoreKit 2 一次买断与跨设备免费恢复购买。</span><span class="en-only">No recurring subscriptions — unlock all Pro capabilities permanently with StoreKit 2.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL & SUPPORT LINKS (Preserved from original FolioWeb) -->
+    <section class="section-block">
+      <div class="grid-2">
+        <a class="link-card" href="/privacy">
+          <h3><span class="zh-only">隐私政策</span><span class="en-only">Privacy Policy</span></h3>
+          <p>
+            <span class="zh-only">了解 Foliot 如何在设备本地和您的个人私有 iCloud 容器中保护所有卡片与兑换码数据。</span>
+            <span class="en-only">Learn how Foliot keeps your cards, redeem codes, and tickets private on-device and in your personal iCloud container.</span>
+          </p>
+        </a>
+
+        <a class="link-card" href="/terms">
+          <h3><span class="zh-only">使用条款与免责声明</span><span class="en-only">Terms &amp; Disclaimer</span></h3>
+          <p>
+            <span class="zh-only">查看电子纪念票据的使用边界、StoreKit 2 一次买断权益与恢复购买说明。</span>
+            <span class="en-only">Read our keepsake ticket disclaimer, Foliot Pro lifetime purchase terms, and restore details.</span>
+          </p>
+        </a>
+
+        <a class="link-card" href="/support">
+          <h3><span class="zh-only">技术支持与常见问题</span><span class="en-only">Support &amp; FAQ</span></h3>
+          <p>
+            <span class="zh-only">获取 iCloud 同步、1:1 打印比例设置、小组件刷新与问题反馈帮助。</span>
+            <span class="en-only">Get help with iCloud sync, 1:1 print scaling, Home Screen widgets, and contacting the developer.</span>
+          </p>
+        </a>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 Foliot. All rights reserved.</span>
+        <span>
+          <a href="/privacy"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a> ·
+          <a href="/terms"><span class="zh-only">使用条款</span><span class="en-only">Terms</span></a> ·
+          <a href="/support"><span class="zh-only">技术支持</span><span class="en-only">Support</span></a>
+        </span>
+      </footer>
+    </section>
   </div>
 
-  <script>
-    function setLang(lang) {
-      document.documentElement.setAttribute("data-lang", lang);
-      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
-      try { localStorage.setItem("foliot_lang", lang); } catch (e) {}
-    }
-    function toggleLang() {
-      var cur = document.documentElement.getAttribute("data-lang") || "zh";
-      setLang(cur === "zh" ? "en" : "zh");
-    }
-    (function initLang() {
-      var saved = null;
-      try { saved = localStorage.getItem("foliot_lang"); } catch (e) {}
-      if (saved === "en" || saved === "zh") {
-        setLang(saved);
-      } else if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) {
-        setLang("en");
-      }
-    })();
-  </script>
+  <script src="/showcase.js"></script>
 </body>
 </html>
