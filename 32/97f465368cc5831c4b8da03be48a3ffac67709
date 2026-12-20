@@ -1,0 +1,20 @@
+index.html
+  h_523b24c2ba7179 7,9,11-13,21-23,30-102,106-113,115-116,118-191,193-239,241-242,244-314,316-395,397-398,400,402-494,497
+showcase.css
+  h_523b24c2ba7179 1-1002
+showcase.js
+  h_523b24c2ba7179 1-286
+vercel.json
+  h_523b24c2ba7179 11-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3297f465368cc5831c4b8da03be48a3ffac67709",
+  "prompts": {},
+  "humans": {
+    "h_523b24c2ba7179": {
+      "author": "Ray <1187074543@qq.com>"
+    }
+  }
+}
